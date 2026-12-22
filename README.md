@@ -22,6 +22,13 @@ https://www.aliexpress.com/item/1005007806295703.html?spm=a2g0o.order_list.order
 
 - **PCB/**  
   Original PCB project file (.eprj) exported from JLCEDA Pro, a folder containing PCB design files exported to Altium Designer format, PDF of the schematics, and exported PCBA production files.
+
+- **Firmware/**  
+  nRF52832 firmware for the battery version and the coil version. Each folder contains the application and bootloader source code, ready-to-flash hex files, an example DFU zip, and a README with flashing and build instructions.
+
+- **Software/**  
+  OptoGrid Manager, the computer software for controlling OptoGrid: a web dashboard, a headless BLE backend, and Python and MATLAB APIs. See Software/README.md for setup.
+
 - **OptoGrid_Photos.pdf/**  
   Photos of OptoGrid V0.05 assembly.
 - **Assembly_SOP_V1.pdf/**  

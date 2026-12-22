@@ -1,0 +1,21 @@
+{
+    "description": "Keyboard key -> LED number (1-64) for the real-time opto dialog. Keys are case-sensitive. Capitals drive the anterior LEDs, digits/lowercase the posterior LEDs; '-' and '=' are the lateral LEDs 1 and 8. Each line of 'layout' is one LED row, anterior at the top, as drawn on the brain map.",
+    "layout": [
+        "      E R T Y U I      ",
+        "    A S D F G H J K    ",
+        "    Z X C V B N M L    ",
+        "  1 2 3 4 5 6 7 8 9 0  ",
+        "  q w e r t y u i o p  ",
+        "- Q a s d f g h j k l =",
+        "  W z x c v b n m O P  "
+    ],
+    "keys": {
+        "E": 2, "R": 3, "T": 4, "Y": 5, "U": 6, "I": 7,
+        "A": 9, "S": 10, "D": 11, "F": 12, "G": 13, "H": 14, "J": 15, "K": 16,
+        "Z": 17, "X": 18, "C": 19, "V": 20, "B": 21, "N": 22, "M": 23, "L": 24,
+        "1": 60, "2": 25, "3": 26, "4": 27, "5": 28, "6": 29, "7": 30, "8": 31, "9": 32, "0": 61,
+        "q": 59, "w": 33, "e": 34, "r": 35, "t": 36, "y": 37, "u": 38, "i": 39, "o": 40, "p": 62,
+        "-": 1, "Q": 58, "a": 41, "s": 42, "d": 43, "f": 44, "g": 45, "h": 46, "j": 47, "k": 48, "l": 63, "=": 8,
+        "W": 57, "z": 49, "x": 50, "c": 51, "v": 52, "b": 53, "n": 54, "m": 55, "O": 56, "P": 64
+    }
+}

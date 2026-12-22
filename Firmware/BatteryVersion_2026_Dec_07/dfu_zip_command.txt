@@ -1,0 +1,28 @@
+DFU zip command (JON-O-0001 example) - makes a signed zip for over-the-air (BLE) application updates
+
+WHERE TO RUN
+  In the application's armgcc build folder inside the nRF5 SDK, after running "make":
+    <SDK>/examples/optogrid_firmware/ble_app_OptoGrid_V4_OptoIMU/pca10040/s132/armgcc
+  That folder must contain:
+    _build/nrf52832_xxaa.hex   application-only hex from the build (NOT JON-O-0001.hex, which also holds the bootloader settings page)
+    private.key                DFU signing key matching bootloader/public_key.c (not stored in this repository)
+  Requires nrfutil with the "pkg" command (tested with nrfutil legacy 6.1.7).
+
+COMMAND (copy the single line below; do not split it over several lines)
+nrfutil pkg generate --application _build/nrf52832_xxaa.hex --application-version 1 --hw-version 52 --sd-req 0x0101 --key-file private.key JON-O-0001_DFU.zip
+
+  Change JON-O-0001_DFU.zip to the device name set in DEVICE_NAME in main.c.
+  --sd-req 0x0101 = SoftDevice S132 7.2.0. --application-version must be >= 1.
+
+EXPECTED OUTPUT
+  The terminal prints:
+    Zip created at JON-O-0001_DFU.zip
+  and JON-O-0001_DFU.zip appears in the armgcc folder, containing 3 files:
+    nrf52832_xxaa.bin   application image
+    nrf52832_xxaa.dat   signed init packet (ECDSA_P256_SHA256, fw_version 1, hw_version 52, sd_req 0x101)
+    manifest.json
+  Check it with: nrfutil pkg display JON-O-0001_DFU.zip
+
+EXAMPLE
+  JON-O-0001_DFU.zip in this folder was made with this command from the application in JON-O-0001.hex.
+  Send it to the device with nRF Connect (mobile or desktop) -> DFU.

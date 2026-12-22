@@ -1,4 +1,17 @@
-Assembly_SOP.docx
+# OS
 .DS_Store
+
+# Documents
+Assembly_SOP.docx
 Surgical Materials.docx
 Surgical Materials.pdf
+
+# Software
+Software/venv/
+Software/data/
+Software/**/*.log*
+Software/**/.python-version
+__pycache__/
+
+# Local notes
+.weight_of_parts

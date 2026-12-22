@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptoGrid App</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>OptoGrid App</h1>
+        </header>
+        
+        <div class="main-content">
+            <!-- Top Section -->
+            <div class="top-section">
+                <!-- Left Panel -->
+                <div class="left-panel">
+                    <!-- Device Controls -->
+                    <div class="device-frame">
+                        <div class="controls-container">
+                            <button id="scan-button" class="control-button primary">Scan</button>
+                            <select id="devices-combo" class="devices-dropdown">
+                                <option value="">Select device...</option>
+                            </select>
+                            <button id="connect-button" class="control-button primary">Connect</button>
+                            
+                        </div>
+                        
+                        <!-- IMU 3D Display -->
+                        <div class="imu-3d-widget">
+                            <canvas id="imu-3d-canvas" width="100" height="160"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Log Output -->
+                    <div class="log-container">
+                        <textarea id="log-text" readonly placeholder="[00:00:00] OptoGrid GUI initialized"></textarea>
+                    </div>
+                    
+                    <!-- Control Buttons -->
+                    <div class="control-frame">
+                        <button id="trigger-button" class="control-button trigger" disabled>Trigger</button>
+                        <button id="stop-button" class="control-button stop" disabled>Stop</button>
+                        <button id="rt-opto-button" class="control-button secondary" disabled>Real-time Opto</button>
+                    </div>
+                </div>
+                
+                <!-- Right Panel -->
+                <div class="right-panel">
+                    <div class="brain-map-section">
+                        <div class="brain-map-header">
+                            <h3>Toggle the LEDs to select:</h3>
+                            <div class="brain-map-header-controls">
+                                <span class="led2-position-label">LED 2 (mm):</span>
+                                <label class="led2-position-field">AP
+                                    <input id="led2-ap-input" type="number" step="0.05" value="3.1">
+                                </label>
+                                <button id="led2-default-button" class="clear-leds-button">Default</button>
+                                <button id="clear-leds-button" class="clear-leds-button">Clear All</button>
+                            </div>
+                        </div>
+                        <div class="brain-map-widget">
+                            <canvas id="brain-map-canvas" width="358" height="300"></canvas>
+                        </div>
+                        
+                        <!-- LED State Controls -->
+                        <div class="led-state-frame">
+                            <button id="sham-led-button" class="led-state-button" disabled>SHAM</button>
+                            <button id="imu-enable-button" class="led-state-button" disabled>IMU</button>
+                            <button id="status-led-button" class="led-state-button" disabled>STATUS</button>
+                        </div>
+                        
+                        <!-- Battery and Additional Controls -->
+                        <div class="battery-controls-frame">
+                            <button id="read-uLEDCheck-button" class="small-button" disabled>uLED Scan</button>
+                            <button id="read-lastStim-button" class="small-button" disabled>Last Stim</button>
+                            <button id="battery-voltage-button" class="small-button" disabled>Read Battery</button>
+                            <div class="battery-display">
+                                <div class="battery-bar">
+                                    <div id="battery-fill" class="battery-fill"></div>
+                                    <span id="battery-text" class="battery-text">4200 mV</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Section -->
+            <div class="bottom-section">
+                <!-- GATT Table Panel -->
+                <div class="gatt-panel">
+                    <div class="gatt-panel-header">
+                        <h3>GATT Table:</h3>
+                        <div class="gatt-panel-buttons">
+                            <button id="read-button" class="control-button secondary" disabled>Read</button>
+                            <button id="write-button" class="control-button secondary" disabled>Write</button>
+                        </div>
+                    </div>
+                    <div class="gatt-table-container">
+                        <table id="gatt-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Current Value</th>
+                                    <th>Write Value</th>
+                                    <th>Unit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gatt-table-body">
+                                <!-- GATT data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- IMU Data Panel -->
+                <div class="imu-panel">
+                    <h3>IMU Raw Data (most recent 500 samples):</h3>
+                    <div class="imu-plot-widget">
+                        <canvas id="imu-plot-canvas" width="450" height="350"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time opto: opening enables RT stim, closing (button or Esc) disables it -->
+    <dialog id="rt-dialog" class="rt-dialog">
+        <div class="rt-dialog-header">
+            <h3>Real-time Opto</h3>
+            <button id="rt-close-button" class="clear-leds-button">Close (stops RT opto)</button>
+        </div>
+        <div class="rt-params">
+            <label>Amplitude (%)
+                <input id="rt-amplitude-input" type="number" min="0" max="100" step="1" value="100">
+            </label>
+            <label>Period (ms)
+                <input id="rt-period-input" type="number" min="0" max="65.535" step="0.5" value="10">
+            </label>
+            <label>Pulse width (ms)
+                <input id="rt-pulse-width-input" type="number" min="0.1" max="65.535" step="0.5" value="4">
+            </label>
+            <span id="rt-allowance" class="rt-allowance"></span>
+        </div>
+        <div id="rt-key-pad" class="rt-key-pad" tabindex="-1" autofocus>
+            <canvas id="rt-brain-map-canvas"></canvas>
+        </div>
+        <div class="rt-footer">
+            <span id="rt-active-keys" class="rt-active-keys">On: none</span>
+            <span class="rt-hint">Hold keys to stimulate (case-sensitive). Press Enter or click the map after editing a value.</span>
+        </div>
+    </dialog>
+
+    <script src="js/brainMap.js"></script>
+    <script src="js/imuVisualization.js"></script>
+    <script src="js/zmqClient.js"></script>
+    <script src="js/rtOpto.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
