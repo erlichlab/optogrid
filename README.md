@@ -1,6 +1,6 @@
 # OptoGrid
 
-OptoGrid is a battery-powered BLE-enabled low-cost wireless random access optogenetic stimulation device, with 9-axis (acceleration XYZ, angular veleocity XYZ, magnetic field XYZ) movement tracking capability. 
+OptoGrid is a low-cost wireless system for transcranial photostimulation and motion tracking in freely behaving mice, combining a flexible grid of 64 individually addressable LEDs (up to 128) over the intact skull, 9-axis motion tracking with an IMU and magnetometer, battery or wireless power, and user-friendly control software. 
 
 ## Specification
 
