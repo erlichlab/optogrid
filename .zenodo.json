@@ -1,0 +1,17 @@
+{
+  "title": "erlichlab/optogrid",
+  "upload_type": "software",
+  "description": "Code and resources for optogrid.",
+  "creators": [
+    {
+      "name": "Yang, Fukui"
+    },
+    {
+      "name": "Erlich, Jeffrey C.",
+      "affiliation": "Sainsbury Wellcome Centre, University College London"
+    }
+  ],
+  "access_right": "open",
+  "license": "other-closed",
+  "notes": "All rights reserved. This repository and its contents may not be copied, modified, distributed, or used without explicit written permission from the copyright holders."
+}
